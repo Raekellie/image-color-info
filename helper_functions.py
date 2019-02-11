@@ -1,0 +1,109 @@
+import logging
+import argparse
+from time import strftime
+
+
+
+
+# Loops through all items in _target_list, then creates a new list with non-duplicate items
+# Returns a tuple: (new_list, duplicates_removed)
+def remove_duplicates_from_list(_target_list):
+    new_list = []
+    duplicates_removed = 0
+    
+    for i in _target_list:
+        if i not in new_list:
+            new_list.append(i)
+        else:
+            duplicates_removed += 1
+
+    return (new_list, duplicates_removed)
+
+
+
+
+
+# Gets the log level from user input _input
+def get_logger_level(_input):
+
+    # Dictionary for logging levels
+    log_levels_dictionary = {
+                'c': logging.CRITICAL,
+                'e': logging.ERROR,
+                'w': logging.WARNING,
+                'i': logging.INFO,
+                'd': logging.DEBUG,
+                # Falls back to WARNING
+                '': logging.WARNING,
+                ' ': logging.WARNING,
+            }
+    
+    # Returns the logger level according to user-specified arguments.
+    return log_levels_dictionary[_input.lower().strip()]
+
+
+
+# Retuns a logger with name _name and logging level _log_level
+def setup_logger(_name, _log_level):
+
+    logger = logging.getLogger(_name)
+
+    logger.setLevel(_log_level)
+
+    fh = logging.FileHandler("{0}.log".format(_name), mode="w")
+    fh.setLevel(_log_level)
+
+    ch = logging.StreamHandler()
+    ch.setLevel(_log_level)
+
+    formatter = logging.Formatter(
+        "[%(levelname)s] %(name)s @ {0} >> %(message)s".format(strftime("%X"))
+    )
+    fh.setFormatter(formatter)
+    ch.setFormatter(formatter)
+
+    logger.addHandler(fh)
+    logger.addHandler(ch)
+
+    return logger
+
+
+
+
+
+# Returns an object with the arguments given to the program
+def setup_arguments():
+    parser = argparse.ArgumentParser(description="Utility to get simple information about colors from an input image.")
+
+    parser.add_argument(
+        "--image",
+        "-i",
+        type=str,
+        help="Paths to input images. Multiple are allowed.",
+        action="append",
+        default=[],
+    )
+    parser.add_argument(
+        "--skip",
+        "-s",
+        # Thanks StackOverflow! (@joshua_ryan)
+        type=lambda x: int(x,0),
+        help="Hex value of colors to be skipped. Multiple are allowed.",
+        action="append",
+        default=[],
+    )
+    parser.add_argument(
+        "--log-level",
+        "-d",
+        type=str,
+        help="Logger level. 'd' for DEBUG, 'i' for INFO, 'w' for WARNING, 'e' for ERROR and 'c' for CRITICAL. Not case-sensitive. Default is WARNING.",
+        action="store",
+        default='w',
+    )
+
+    return parser.parse_args()
+
+
+
+
+
