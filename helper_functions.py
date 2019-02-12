@@ -94,7 +94,7 @@ def setup_arguments():
     )
     parser.add_argument(
         "--log-level",
-        "-d",
+        "-l",
         type=str,
         help="Logger level. 'd' for DEBUG, 'i' for INFO, 'w' for WARNING, 'e' for ERROR and 'c' for CRITICAL. Not case-sensitive. Default is WARNING.",
         action="store",
