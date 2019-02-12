@@ -17,6 +17,32 @@ logger = None
 
 
 
+# Returns the average color of the given Image object
+def get_average_color(_image):
+    pixels = list(_image.getdata())
+
+    width, height = _image.size
+
+    logger.debug("Processing {0}x{1} image...".format(width, height))
+
+    # This is very crappy and I'm not expecting this to work on large images but hey... I'll refactor this later~~
+    sum = 0
+    
+    for px in pixels:
+        #print(px)
+        r = px[0]
+        g = px[1]
+        b = px[2]
+        sum += int(helpers.rgb_to_hex(r, g, b), 16)
+
+    sum = round(sum / (width * height))
+
+    return hex(sum)
+
+
+
+
+
 # Starts the script
 if __name__ == "__main__":
     
@@ -62,5 +88,12 @@ if __name__ == "__main__":
     del duplicate_colors_found
     del plural_image
     del plural_color
+
+    # For each image, open it and process it
+    for img_path in image_paths:
+        with Image.open(img_path) as img:
+            logger.info("Average color for {0} is {1}.".format(img_path, get_average_color(img)))
+    
+
 
 
