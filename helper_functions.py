@@ -103,7 +103,8 @@ def setup_arguments():
         # Thanks StackOverflow user joshua_ryan!
         # What even is this doing lol... As long as it works and saves my dumb head...
         type=lambda x: int(x,0),
-        help="Hexadecimal value of colors to be skipped. Multiple are allowed. MUST be in the format 0xNUMBER",
+        # I think the decimal value of the number should also work, but let's work towards the safe side...
+        help="Hexadecimal value of colors to be skipped, in format 0xNUMBER.",
         action="append",
         default=[],
     )
