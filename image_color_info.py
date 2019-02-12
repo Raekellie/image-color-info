@@ -18,7 +18,7 @@ logger = None
 
 
 # Returns the average color of the given Image object
-def get_average_color(_image):
+def get_average_color(_image, _ignored_colors):
     pixels = list(_image.getdata())
 
     width, height = _image.size
@@ -28,13 +28,21 @@ def get_average_color(_image):
     # This is very crappy and I'm not expecting this to work on large images but hey... I'll refactor this later~~
     sum = 0
     
+    # For every pixel in the image...
     for px in pixels:
-        #print(px)
         r = px[0]
         g = px[1]
         b = px[2]
-        sum += int(helpers.rgb_to_hex(r, g, b), 16)
+        # Convert the color to an hex value...
+        color = int(helpers.rgb_to_hex(r, g, b), 16)
+        
+        # Loop through all colors to be ignored
+        for c in _ignored_colors:
+            # If it should not be ignored, account for it
+            if c is not color:
+                sum += color
 
+    # Calculate the average
     sum = round(sum / (width * height))
 
     return hex(sum)
@@ -92,7 +100,7 @@ if __name__ == "__main__":
     # For each image, open it and process it
     for img_path in image_paths:
         with Image.open(img_path) as img:
-            logger.info("Average color for {0} is {1}.".format(img_path, get_average_color(img)))
+            logger.info("Average color for {0} is {1}.".format(img_path, get_average_color(img, ignored_colors)))
     
 
 
