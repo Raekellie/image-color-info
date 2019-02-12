@@ -36,11 +36,16 @@ def get_average_color(_image, _ignored_colors):
         # Convert the color to an hex value...
         color = int(helpers.rgb_to_hex(r, g, b), 16)
         
-        # Loop through all colors to be ignored
-        for c in _ignored_colors:
-            # If it should not be ignored, account for it
-            if c is not color:
-                sum += color
+        # Check if ignored_colors isn't empty
+        if _ignored_colors:
+            # Loop through all colors to be ignored
+            for c in _ignored_colors:
+                # If it should not be ignored, account for it
+                if c is not color:
+                   sum += color
+        # If it is, just account everything
+        else:
+            sum += color
 
     # Calculate the average
     sum = round(sum / (width * height))
