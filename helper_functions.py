@@ -23,6 +23,20 @@ def remove_duplicates_from_list(_target_list):
 
 
 
+# Returns the given RBG values in an hexadecimal number
+def rgb_to_hex(_r, _g, _b):
+    # Using 0x instead of # here to keep the format consistent with the program arguments
+    return "0x%02x%02x%02x" % (_r, _g, _b)
+
+
+
+# Opposite of the previous function
+def hex_to_rgb(_hex):
+    # No idea how list comprehensions work, so thanks StackOverflow user john1024!
+    # Am I the only person in this world that credits the source for copy-pasted code?
+    return tuple(int(_hex[i:i+2], 16) for i in (0, 2 ,4))
+
+
 # Gets the log level from user input _input
 def get_logger_level(_input):
 
@@ -86,9 +100,10 @@ def setup_arguments():
     parser.add_argument(
         "--skip",
         "-s",
-        # Thanks StackOverflow! (@joshua_ryan)
+        # Thanks StackOverflow user joshua_ryan!
+        # What even is this doing lol... As long as it works and saves my dumb head...
         type=lambda x: int(x,0),
-        help="Hex value of colors to be skipped. Multiple are allowed.",
+        help="Hexadecimal value of colors to be skipped. Multiple are allowed. MUST be in the format 0xNUMBER",
         action="append",
         default=[],
     )
@@ -96,9 +111,9 @@ def setup_arguments():
         "--log-level",
         "-l",
         type=str,
-        help="Logger level. 'd' for DEBUG, 'i' for INFO, 'w' for WARNING, 'e' for ERROR and 'c' for CRITICAL. Not case-sensitive. Default is WARNING.",
+        help="Logger level. 'd' for DEBUG, 'i' for INFO, 'w' for WARNING, 'e' for ERROR and 'c' for CRITICAL. Not case-sensitive. Default is INFO.",
         action="store",
-        default='w',
+        default='i',
     )
 
     return parser.parse_args()
