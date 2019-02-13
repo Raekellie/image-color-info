@@ -64,10 +64,18 @@ def get_mode(_image, _ignored_colors):
 
     # Basically copy the list but without the alpha data
     for px in pixels:
-        rgb_list.append(int(helpers.rgba_to_hex(px), 16))
+        color = int(helpers.rgba_to_hex(px), 16)
+
+        # Same thing of the previous function: convoluted way of ignoring stuff
+        if _ignored_colors:
+            for c in _ignored_colors:
+                if color is not c:
+                    rgb_list.append(color)
+        else:
+            rgb_list.append(color)
 
     # Gets the most common color in the image. May be more than one if 2 or more colors appear the same number of times...
-    modes = Counter(rgb_list).most_common()
+    modes = Counter(rgb_list).most_common(1)
 
     # If there's only one
     if len(modes) is 1:
