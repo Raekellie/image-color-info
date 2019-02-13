@@ -8,6 +8,8 @@ import helper_functions as helpers
 import argparse
 import logging
 
+from collections import Counter
+
 
 
 
@@ -53,6 +55,38 @@ def get_average_color(_image, _ignored_colors):
     return hex(sum)
 
 
+
+def get_mode(_image, _ignored_colors):
+    pixels = list(_image.getdata())
+
+    width, height = _image.size
+
+    logger.debug("Processing {0}x{1} image...".format(width, height))
+    
+    rgb_list = []
+
+    # Basically copy the list but without the alpha data
+    for px in pixels:
+        rgb_list.append(helpers.rgb_to_hex(px[0], px[1], px[2]))
+
+    # Gets the most common color in the image. May be more than one if 2 or more colors appear the same number of times...
+    modes = Counter(rgb_list).most_common()
+
+    # If there's only one
+    if len(modes) is 1:
+        return modes[0][0]
+    # Else screw everything and hope the user has an IQ of at least 1 to read lists because I can't bother to make 100% beautiful output
+    else:
+        # Best name I could come up with, pretty much trash
+        # These comments are kind of pointless aren't they??
+        modes_list = []
+        
+        # For each mode in modes, add it to modes_list without the counter
+        for mode in modes:
+            modes_list.append(mode[0])
+
+        # Now return the mess!
+        return modes_list
 
 
 
@@ -106,6 +140,7 @@ if __name__ == "__main__":
     for img_path in image_paths:
         with Image.open(img_path) as img:
             logger.info("Average color for {0} is {1}.".format(img_path, get_average_color(img, ignored_colors)))
+            logger.info("Most common color for {0} is {1}.".format(img_path, get_mode(img, ignored_colors)))
     
 
 
