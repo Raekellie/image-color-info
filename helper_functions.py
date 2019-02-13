@@ -37,6 +37,11 @@ def hex_to_rgb(_hex):
     return tuple(int(_hex[i:i+2], 16) for i in (0, 2 ,4))
 
 
+# Turns RGBA pixel color data to hex
+# Just a fancy wrapper around rgb_to_hex for my lazy self
+def rgba_to_hex(_rgba):
+    return rgb_to_hex(_rgba[0], _rgba[1], _rgba[2])
+
 # Gets the log level from user input _input
 def get_logger_level(_input):
 

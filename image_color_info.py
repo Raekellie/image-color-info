@@ -32,11 +32,8 @@ def get_average_color(_image, _ignored_colors):
     
     # For every pixel in the image...
     for px in pixels:
-        r = px[0]
-        g = px[1]
-        b = px[2]
         # Convert the color to an hex value...
-        color = int(helpers.rgb_to_hex(r, g, b), 16)
+        color = int(helpers.rgba_to_hex(px), 16)
         
         # Check if ignored_colors isn't empty
         if _ignored_colors:
@@ -67,7 +64,7 @@ def get_mode(_image, _ignored_colors):
 
     # Basically copy the list but without the alpha data
     for px in pixels:
-        rgb_list.append(helpers.rgb_to_hex(px[0], px[1], px[2]))
+        rgb_list.append(int(helpers.rgba_to_hex(px), 16))
 
     # Gets the most common color in the image. May be more than one if 2 or more colors appear the same number of times...
     modes = Counter(rgb_list).most_common()
