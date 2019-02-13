@@ -116,17 +116,26 @@ if __name__ == "__main__":
     # I absolutely hate seeing "1 duplicate found", so let me fix the plurals real quick...
     # I made it calculate it from the absolute value, because everything I write is broken, so who knows, maybe the program will get negative values one day!
     # Future-proofing!
-    plural_image = "s"
-    if abs(duplicate_images_found) is 1:
-        plural_image = ""
-    plural_color = "s"
-    if abs(duplicate_colors_found) is 1:
-        plural_color = ""
+    # Also very lazy but it works...
     
-    logger.debug("Colors to be skipped: {0} ({1} duplicate{2} automatically ignored).".format(ignored_colors, duplicate_colors_found, plural_color))
-    logger.debug("Images to process: {0} ({1} duplicate{2} automatically ignored).".format(image_paths, duplicate_colors_found, plural_image))
+    plural_image = " ({0} duplicates automatically ignored)"
+    if abs(duplicate_images_found) is 1:
+        plural_image = " ({0} duplicate automatically ignored)"
+    elif duplicate_images_found is 0:
+        plural_image = ""
+
+    plural_color = " ({0} duplicates automatically ignored)"
+    if abs(duplicate_colors_found) is 1:
+        plural_color = " ({0} duplicate automatically ignored)"
+    elif duplicate_colors_found is 0:
+        plural_color = ""
+
+
+    logger.debug("Colors to be skipped: {0}{1}.".format(ignored_colors, plural_color.format(duplicate_colors_found)))
+    logger.debug("Images to process: {0}{1}.".format(image_paths, plural_image.format(duplicate_images_found)))
     logger.debug("Log level: {0}.".format(logger.level))
     
+
     # No longer needed
     del duplicate_images_found
     del duplicate_colors_found
