@@ -71,7 +71,7 @@ def get_mode(_image, _ignored_colors):
 
     # If there's only one
     if len(modes) is 1:
-        return modes[0][0]
+        return hex(modes[0][0])
     # Else screw everything and hope the user has an IQ of at least 1 to read lists because I can't bother to make 100% beautiful output
     else:
         # Best name I could come up with, pretty much trash
@@ -80,7 +80,8 @@ def get_mode(_image, _ignored_colors):
         
         # For each mode in modes, add it to modes_list without the counter
         for mode in modes:
-            modes_list.append(mode[0])
+            # Include the "0x" to make the format consistent with the rest of the program
+            modes_list.append(hex(mode[0]))
 
         # Now return the mess!
         return modes_list
@@ -145,9 +146,26 @@ if __name__ == "__main__":
     # For each image, open it and process it
     for img_path in image_paths:
         with Image.open(img_path) as img:
+            # For the case weird shit happens... Each function here will interpret it differently
+            weird_error = False
+            
             logger.info("Average color for {0} is {1}.".format(img_path, get_average_color(img, ignored_colors)))
-            logger.info("Most common color for {0} is {1}.".format(img_path, get_mode(img, ignored_colors)))
-    
 
+            mode = get_mode(img, ignored_colors)
+            mode_output = "Most common colors for {0} are {1}."
 
+            # If it isn't a list, just obviously assum it's a single digit. the "0x" is included to make the style consistent 
+            # This is prone to many problems but hey, it works for me!
+            if type(mode) is not list or len(mode) is 1:
+                mode_output = "Most common color for {0} is {1}"
+            elif len(mode) is 0:
+                mode_output = "No mode color for {0}."
+                weird_error = True
 
+            # In this case, weird_error will be interpreted as no mode color in the image, so just log it differently to avoid formatting errors
+            if weird_error:
+                logger.info(mode_output.format(img_path))
+            else:
+                logger.info(mode_output.format(img_path, mode))
+
+            weird_error = False
