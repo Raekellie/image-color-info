@@ -52,9 +52,11 @@ def get_logger_level(_input):
                 'w': logging.WARNING,
                 'i': logging.INFO,
                 'd': logging.DEBUG,
-                # Falls back to WARNING
-                '': logging.WARNING,
-                ' ': logging.WARNING,
+                # Falls back to INFO
+                # I don't think this will ever be used anyways
+                '': logging.INFO,
+                ' ': logging.INFO,
+                None: logging.INFO,
             }
     
     # Returns the logger level according to user-specified arguments.
